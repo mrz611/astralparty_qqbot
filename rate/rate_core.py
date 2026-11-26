@@ -179,7 +179,7 @@ def rate_replay(replay_id, scales_path=None):
             f"本局：地图 {map_id}·难度 {difficulty}"
         )
 
-    out = [f"回放 {replay_id}｜36角色单局量表 v0.1"]
+    out = [f"回放 {replay_id}｜36角色单局量表 v0.2"]
     for _, row in features.iterrows():
         nick = str(row.get("nick") or row.get("uid") or "未知玩家")
         hero = str(row.get("hero_name") or f'#{row.get("hero_id")}')

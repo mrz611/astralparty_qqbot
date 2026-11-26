@@ -1,4 +1,4 @@
-"""36 角色单局表现量表（82017 / 难度 3 / v0.1）。
+"""36 角色单局表现量表（82017 / 难度 3 / v0.1、v0.2）。
 
 只读加载 JSON 元数据与 NPZ 冻结参考分布，不训练、不修改参考数据。
 同时兼容完整包中 101 的旧公式键，以及 101/130 的旧承伤数组键。
@@ -77,7 +77,7 @@ class ScaleBank:
             return self._cache[hero_id]
 
         scale_dir = self.scale_root / str(hero_id)
-        metadata_files = list(scale_dir.glob("*_score_metadata_v0_1.json"))
+        metadata_files = list(scale_dir.glob("*_score_metadata_v0_*.json"))
         if len(metadata_files) != 1:
             raise ScaleError(f"角色 {hero_id} 的量表元数据数量不是 1。")
 
