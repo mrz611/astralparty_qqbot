@@ -9,3 +9,6 @@ botpy.log
 
 botpy.log*
 *.bak
+
+# local deployment backups
+rate_backup_*/

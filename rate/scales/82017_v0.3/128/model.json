@@ -1,0 +1,27 @@
+{
+  "scale_id": "lingling_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 128,
+  "hero_name": "玲玲",
+  "role_type": "HYBRID",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 1446,
+  "reference_unique_uids": 853,
+  "sample_confidence": "中",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "谨慎使用",
+  "usage_warning": "",
+  "formula": {
+    "p_mid": 0.25602673236775636,
+    "p_transfer": 0.022674341160836036,
+    "p_transfer7": 0.018698003561914592,
+    "p_move": 0.03729426674148761,
+    "survival_cap": 0.6653066561680054
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

@@ -1,0 +1,54 @@
+{
+  "scale_id": "82016_d3_v0.3_114",
+  "version": "v0.3",
+  "hero_id": 114,
+  "hero_name": "蓝海晴",
+  "map_id": 82016,
+  "difficulty": 3,
+  "reference_rows": 1948,
+  "sample_confidence": "高",
+  "formula": {
+    "avg_damage_1_7": 4.5529288474593536e-17,
+    "avg_transfer_1_7": 0.05797969324241782,
+    "avg_heal_1_7": 0.0,
+    "marked_damage_count": 0.0,
+    "marked_kill_gold": 0.9420203067575822
+  },
+  "features": [
+    {
+      "key": "avg_damage_1_7",
+      "source": "avg_damage_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_transfer_1_7",
+      "source": "avg_transfer_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_heal_1_7",
+      "source": "avg_heal_1_7",
+      "direction": 1
+    },
+    {
+      "key": "marked_damage_count",
+      "source": "marked_damage_count",
+      "direction": 1
+    },
+    {
+      "key": "marked_kill_gold",
+      "source": "marked_kill_gold",
+      "direction": 1
+    }
+  ],
+  "survival_features": [
+    "injured",
+    "deaths"
+  ],
+  "mechanism_weight": 0.6,
+  "survival_weight": 0.4,
+  "reference_file": "reference.npz",
+  "map_name": "异变图书馆",
+  "scale_name": "异变图书馆 v0.3",
+  "test_auc": 0.9225763390622392
+}

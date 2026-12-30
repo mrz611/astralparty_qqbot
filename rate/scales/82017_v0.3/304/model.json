@@ -1,0 +1,26 @@
+{
+  "scale_id": "duoluoxi_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 304,
+  "hero_name": "多萝西·海兹",
+  "role_type": "HYBRID",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 659,
+  "reference_unique_uids": 438,
+  "sample_confidence": "低",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "实验性",
+  "usage_warning": "",
+  "formula": {
+    "p_mid": 0.2981011701023331,
+    "p_tret": 0.012249638935290836,
+    "p_injury": 0.1493460709864557,
+    "survival_cap": 0.5403031199759204
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

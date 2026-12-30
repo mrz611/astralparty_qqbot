@@ -1,0 +1,131 @@
+{
+  "hero_id": 126,
+  "hero_name": "真梦梓",
+  "version": "1.2-pilot",
+  "scope": "异变图书馆 82016 难度3 3.3.0-2.0.0，角色内复盘",
+  "status": "fitted",
+  "n_pairs": 24,
+  "usable_votes": 72,
+  "features": [
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "dmg_r",
+      "label": "个人有效伤害每回合",
+      "kind": "主功能",
+      "unit": "点/回合",
+      "formula": "players.effective_damage，含解析器追击归属修正；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.18203177254005584
+    },
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "transfer_r",
+      "label": "转出星币每回合",
+      "kind": "额外功能",
+      "unit": "星币/回合",
+      "formula": "players.transfer_gold 本人转出总量，来源未拆，绝不加收款；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.18185399146207762
+    },
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "move_r",
+      "label": "个人移动点每回合",
+      "kind": "额外功能",
+      "unit": "点/回合",
+      "formula": "players.move_points 个人移动点数；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.024100688675177513
+    },
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "other_card_r",
+      "label": "其余出牌每回合",
+      "kind": "额外功能",
+      "unit": "张/回合",
+      "formula": "cards − special_card；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.011660598343300525
+    },
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "transformed",
+      "label": "是否获得真龙形态",
+      "kind": "机制功能",
+      "unit": "0或1",
+      "formula": "获得次数大于0记1，否则记0",
+      "direction": 1,
+      "evidence": "rule_linked",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.14323845197959012
+    },
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "cast_r",
+      "label": "连锁反应发动每回合",
+      "kind": "机制功能",
+      "unit": "次/回合",
+      "formula": "timeline_events.title=发动技能《连锁反应》，本人 skill_id 前三位为 126，仅为发动频次；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.11205171111247555
+    },
+    {
+      "hero_id": 126,
+      "hero": "真梦梓",
+      "key": "deaths",
+      "label": "倒地",
+      "kind": "生存",
+      "unit": "次",
+      "formula": "players.deaths 倒地次数。分项为1 − min(倒地次数,3)/3",
+      "direction": -1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "transform": {
+        "method": "linear_deaths",
+        "limit": 3
+      },
+      "weight": 0.34506278588732286
+    }
+  ],
+  "zero": [
+    "special_card_r"
+  ],
+  "removed": [
+    "injured"
+  ],
+  "ridge": 0.02,
+  "variant": "专项替换并去受伤",
+  "reference_sha256": "95eb9d32cb1347afe7bd22aa8cf3cbdffc99c472b94a2107c33d383f14bf2e20",
+  "coefficient_sum": 35.893891299481744,
+  "tie_intercept": 0.1916579395322021
+}

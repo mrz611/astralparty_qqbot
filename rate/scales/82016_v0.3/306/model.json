@@ -1,0 +1,42 @@
+{
+  "scale_id": "82016_d3_v0.3_306",
+  "version": "v0.3",
+  "hero_id": 306,
+  "hero_name": "橘雪莉",
+  "map_id": 82016,
+  "difficulty": 3,
+  "reference_rows": 6088,
+  "sample_confidence": "高",
+  "formula": {
+    "avg_damage_1_7": 0.9999999999999998,
+    "avg_transfer_1_7": 0.0,
+    "avg_heal_1_7": 1.741835914213597e-16
+  },
+  "features": [
+    {
+      "key": "avg_damage_1_7",
+      "source": "avg_damage_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_transfer_1_7",
+      "source": "avg_transfer_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_heal_1_7",
+      "source": "avg_heal_1_7",
+      "direction": 1
+    }
+  ],
+  "survival_features": [
+    "injured",
+    "deaths"
+  ],
+  "mechanism_weight": 0.6,
+  "survival_weight": 0.4,
+  "reference_file": "reference.npz",
+  "map_name": "异变图书馆",
+  "scale_name": "异变图书馆 v0.3",
+  "test_auc": 0.8572909467864548
+}

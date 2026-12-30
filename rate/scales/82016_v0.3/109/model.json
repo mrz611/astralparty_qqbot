@@ -1,0 +1,48 @@
+{
+  "scale_id": "82016_d3_v0.3_109",
+  "version": "v0.3",
+  "hero_id": 109,
+  "hero_name": "Z3000",
+  "map_id": 82016,
+  "difficulty": 3,
+  "reference_rows": 200,
+  "sample_confidence": "低",
+  "formula": {
+    "avg_damage_1_7": 0.5502769377776647,
+    "avg_transfer_1_7": 0.0,
+    "avg_heal_1_7": 1.4754636314812106e-16,
+    "kills_1_7": 0.44972306222233516
+  },
+  "features": [
+    {
+      "key": "avg_damage_1_7",
+      "source": "avg_damage_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_transfer_1_7",
+      "source": "avg_transfer_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_heal_1_7",
+      "source": "avg_heal_1_7",
+      "direction": 1
+    },
+    {
+      "key": "kills_1_7",
+      "source": "kills_1_7",
+      "direction": 1
+    }
+  ],
+  "survival_features": [
+    "injured",
+    "deaths"
+  ],
+  "mechanism_weight": 0.6,
+  "survival_weight": 0.4,
+  "reference_file": "reference.npz",
+  "map_name": "异变图书馆",
+  "scale_name": "异变图书馆 v0.3",
+  "test_auc": 0.9444444444444444
+}

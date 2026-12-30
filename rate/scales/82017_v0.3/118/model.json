@@ -1,0 +1,25 @@
+{
+  "scale_id": "aer_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 118,
+  "hero_name": "阿尔",
+  "role_type": "SUP",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 5355,
+  "reference_unique_uids": 3233,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_transfer_1_4": 0.05008931855034591,
+    "p_transfer_5_7": 0.0621885773636987,
+    "survival_cap": 0.8877221040859553
+  },
+  "metric_specs": {},
+  "minimum_rounds": 5,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

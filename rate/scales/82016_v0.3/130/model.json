@@ -1,0 +1,48 @@
+{
+  "scale_id": "82016_d3_v0.3_130",
+  "version": "v0.3",
+  "hero_id": 130,
+  "hero_name": "苍鲤",
+  "map_id": 82016,
+  "difficulty": 3,
+  "reference_rows": 2330,
+  "sample_confidence": "高",
+  "formula": {
+    "avg_damage_1_7": 1.0,
+    "avg_transfer_1_7": 0.0,
+    "avg_heal_1_7": 0.0,
+    "active_uses": 0.0
+  },
+  "features": [
+    {
+      "key": "avg_damage_1_7",
+      "source": "avg_damage_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_transfer_1_7",
+      "source": "avg_transfer_1_7",
+      "direction": 1
+    },
+    {
+      "key": "avg_heal_1_7",
+      "source": "avg_heal_1_7",
+      "direction": 1
+    },
+    {
+      "key": "active_uses",
+      "source": "active_uses",
+      "direction": 1
+    }
+  ],
+  "survival_features": [
+    "injured",
+    "deaths"
+  ],
+  "mechanism_weight": 0.6,
+  "survival_weight": 0.4,
+  "reference_file": "reference.npz",
+  "map_name": "异变图书馆",
+  "scale_name": "异变图书馆 v0.3",
+  "test_auc": 0.8802919708029197
+}

@@ -1,0 +1,26 @@
+{
+  "scale_id": "fenni_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 102,
+  "hero_name": "芬妮",
+  "role_type": "SUP",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 37273,
+  "reference_unique_uids": 18050,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_transfer": 0.23847253861324866,
+    "p_transfer7": 0.11379151496661297,
+    "p_move": 0.012398071908515437,
+    "survival_cap": 0.6353378745116229
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

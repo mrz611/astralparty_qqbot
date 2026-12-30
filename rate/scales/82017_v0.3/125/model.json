@@ -1,0 +1,26 @@
+{
+  "scale_id": "moxi_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 125,
+  "hero_name": "摩西",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 3879,
+  "reference_unique_uids": 2189,
+  "sample_confidence": "中",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "谨慎使用",
+  "usage_warning": "",
+  "formula": {
+    "p_mid": 0.34146720153680227,
+    "p_injury": 0.19413844202590416,
+    "p_move_1_10": 0.01068844983454097,
+    "survival_cap": 0.45370590660275245
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}
