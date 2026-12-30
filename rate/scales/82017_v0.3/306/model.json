@@ -1,0 +1,26 @@
+{
+  "scale_id": "juxueli_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 306,
+  "hero_name": "橘雪莉",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 5799,
+  "reference_unique_uids": 3535,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_global": 0.005775552661849154,
+    "p_mid": 0.28011723943475314,
+    "p_move": 0.026167069977723036,
+    "survival_cap": 0.6879401379256747
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

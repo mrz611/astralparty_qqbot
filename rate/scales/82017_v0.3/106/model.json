@@ -1,0 +1,26 @@
+{
+  "scale_id": "papala_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 106,
+  "hero_name": "帕帕拉",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 1361,
+  "reference_unique_uids": 836,
+  "sample_confidence": "中",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "谨慎使用",
+  "usage_warning": "",
+  "formula": {
+    "p_dmg_1_3": 0.01088941608520774,
+    "p_dmg_4_8": 0.34180775220986864,
+    "p_move_1_8": 0.13176391786919112,
+    "survival_cap": 0.5155389138357325
+  },
+  "metric_specs": {},
+  "minimum_rounds": 4,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

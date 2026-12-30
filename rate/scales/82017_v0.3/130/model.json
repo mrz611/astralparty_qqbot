@@ -1,0 +1,26 @@
+{
+  "scale_id": "cangli_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 130,
+  "hero_name": "苍鲤",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 44001,
+  "reference_unique_uids": 16162,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_mid": 0.32663477310442773,
+    "p_injury": 0.09260570752561757,
+    "p_move": 0.015008233191629021,
+    "survival_cap": 0.5657512861783257
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

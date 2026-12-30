@@ -1,0 +1,77 @@
+{
+  "hero_id": 301,
+  "hero_name": "超绝最可爱天使酱",
+  "train_n": 331,
+  "train_lost": 31,
+  "status": "fitted",
+  "test_n": 117,
+  "test_wins": 107,
+  "test_losses": 10,
+  "missing": 0,
+  "weak": true,
+  "survival_weight": 1.0,
+  "specific_weight": 0.0,
+  "version": "v1.0",
+  "formula": "分项按训练集 (左秩+右秩)/(2N)，负向用1减分项。raw_score=Σ(权重×分项)，final_score=100×raw_score，overall_percentile 为原始分在训练集的中点秩，范围0至1。",
+  "scope": "82016 难度3，3.3.0-2.0.0，完整四人局。只在同角色内比较。适用项缺失拒算，实际0保留，不适用留空。",
+  "notes": [
+    "弱验证，测试败局少或区间跨无效值",
+    "生存权重过半，综合结果关联增强",
+    "综合模型专属项权重为0",
+    "综合模型实为纯生存模型，不能解读为机制表现"
+  ],
+  "data": "pack 1–5,7–9 / 08d5330ce9e8d023ff3c551160ceaec88a856126f7ed3778703742369246cc51",
+  "model": "combined",
+  "policy": "total",
+  "win_share": 0.0,
+  "ridge": 0.03,
+  "features": [
+    {
+      "hero_id": 301,
+      "hero": "超绝最可爱天使酱",
+      "label": "受伤",
+      "kind": "生存",
+      "unit": "点",
+      "formula": "players.injured 受伤量",
+      "direction": -1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "key": "injured",
+      "weight": 0.84554608266868
+    },
+    {
+      "hero_id": 301,
+      "hero": "超绝最可爱天使酱",
+      "label": "倒地",
+      "kind": "生存",
+      "unit": "次",
+      "formula": "players.deaths 倒地次数",
+      "direction": -1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "key": "deaths",
+      "weight": 0.15445391733131997
+    }
+  ],
+  "zero": [
+    "dmg",
+    "transfer",
+    "cards",
+    "move",
+    "income"
+  ],
+  "excluded": [
+    "dmg_r",
+    "transfer_r",
+    "cards_r",
+    "move_r",
+    "injured_r",
+    "deaths_r",
+    "income_r"
+  ],
+  "reference_sha256": "6430fdf8b70a5d5ddf78d4e1994acf665f9443bc5db33c8221710c49705015d0"
+}

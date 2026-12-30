@@ -1,145 +1,90 @@
-"""将单局表现评分渲染为可保存的 PNG。"""
+"""Render live values over the static layers exported from scorecard.html."""
+import io,re,threading
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont,ImageColor
+from bot_viz import F
 
-from io import BytesIO
+LOCK=threading.Lock()
+BANDS=[(20,'#C0272F'),(40,'#B4520C'),(50,'#8F6A00'),(60,'#4E7A12'),(70,'#2D6A1F'),(80,'#0D6E86'),(90,'#7B42AA'),(95,'#4B2380')]
+INK='#1F2328'
+def rainbow(w,h):
+    im=Image.new('RGB',(w,h))
+    colors=[ImageColor.getrgb(c) for c in ('#E8A6CB','#BBA9E2','#85DCE4','#A8E39C')]
+    draw=ImageDraw.Draw(im)
+    for x in range(w):
+        t=x/max(1,w-1)
+        i=0 if t<.35 else 1 if t<.7 else 2
+        r=(t-i*.35)/(.30 if i==2 else .35)
+        draw.line((x,0,x,h),fill=tuple(round(a+(b-a)*r) for a,b in zip(colors[i],colors[i+1])))
+    return im
 
-from PIL import Image, ImageColor, ImageDraw
+def render_score_png(report,*,preview=False):
+    with LOCK:
+        return _draw(report)
 
-from bot_viz import F, _fit
-from .rate_core import ReplayRating, SCALE_VERSION
-
-
-INK = "#1E252D"
-MUTED = "#55616E"
-LEFT, RIGHT = 40, 1160
-FIRST_ROW, ROW_HEIGHT = 424, 59
-PERCENTILE_TIERS = (
-    (0, "#BF2C32"),
-    (20, "#B5530A"),
-    (40, "#A47800"),
-    (50, "#4B7917"),
-    (60, "#2D681C"),
-    (70, "#0A718A"),
-    (80, "#7742A4"),
-    (90, "#50267D"),
-    (95, None),  # 彩色渐变
-)
-GRADIENT_STOPS = tuple(
-    ImageColor.getrgb(color)
-    for color in ("#B886A4", "#CBA8C6", "#B3AACF", "#A5D8D7", "#81E3E2", "#7FDAAC", "#ADD78F")
-)
-GRADIENT_TEXT_OUTLINE = "#526071"
-
-
-def _percentile_color(value):
-    return next(color for minimum, color in reversed(PERCENTILE_TIERS) if value >= minimum)
-
-
-def _horizontal_gradient(size):
-    width, height = size
-    gradient = Image.new("RGB", size)
-    for x in range(width):
-        position = x * (len(GRADIENT_STOPS) - 1) / max(1, width - 1)
-        index = min(int(position), len(GRADIENT_STOPS) - 2)
-        amount = position - index
-        color = tuple(
-            round(start + (end - start) * amount)
-            for start, end in zip(GRADIENT_STOPS[index], GRADIENT_STOPS[index + 1])
-        )
-        gradient.paste(color, (x, 0, x + 1, height))
-    return gradient
-
-
-def render_score_png(report: ReplayRating, *, preview=False) -> bytes:
-    height = FIRST_ROW + len(report.players) * ROW_HEIGHT + 40
-    image = Image.new("RGB", (1200, height), "#F2F3F5")
-    draw = ImageDraw.Draw(image)
-
-    def label(x, y, value, size, color=INK, bold=False, anchor="lm", max_width=None):
-        if max_width is None:
-            font = F(size, bold)
+def _draw(report):
+    if report.difficulty!=3 or len(report.players)>4:
+        raise ValueError('仅支持疯狂难度四人以内')
+    with Image.open(Path(__file__).with_name(str(report.map_id)+'.png')) as base:
+        im=base.convert('RGB')
+    d=ImageDraw.Draw(im)
+    def label(x,y,s,size,width,col=INK,b=True,align='l'):
+        s=' '.join(str(s).split())[:100]
+        font=F(size,b)
+        while font.getlength(s)>width and size>28:
+            size-=2
+            font=F(size,b)
+        if font.getlength(s)>width:
+            while s and font.getlength(s+'…')>width:s=s[:-1]
+            s+='…'
+        l,t,r,bt=font.getbbox(s)
+        x=round(x-(r if align=='r' else (r+l)/2 if align=='c' else l))
+        y=round(y-(bt+t)/2)
+        if col:
+            d.text((x,y),s,font=font,fill=col)
         else:
-            value, font = _fit(draw, value, max_width, size, bold)
-        if color is not None:
-            draw.text((x, y), value, font=font, fill=color, anchor=anchor)
-            return
+            d.text((x,y),s,font=font,fill='#5E5668',stroke_width=2,stroke_fill='#5E5668')
+            mask=Image.new('L',(r-l,bt-t))
+            ImageDraw.Draw(mask).text((-l,-t),s,font=font,fill=255)
+            im.paste(rainbow(*mask.size),(x+l,y+t),mask)
+    valid=[a.score for a in report.players if a.score is not None]
+    label(144,632,report.replay_id,56,620)
+    label(862,632,f'{len(valid)} / {len(report.players)}',56,355)
+    scale='36 角色 v0.3' if report.map_id==82017 else report.scale_name
+    label(1318,632,scale,56,475)
+    label(1896,632,f'{sum(valid)/len(valid):.2f}' if valid else '—',56,335)
+    for i,p in enumerate(report.players):
+        y=934+160*i
+        nick=re.sub(r'\[/?(?:b|i|u|color|size)(?:=[^\]]*)?\]','',p.nick,flags=re.I)
+        label(168,y,nick or '未知玩家',50,590)
+        label(796,y,p.hero,44,276,'#3F4752',False)
+        if p.score is None or p.percentile is None:
+            label(1348,y,'—',50,230,'#B8BEC7',False,'r')
+            label(1680,y,'无法评分',40,315,'#5B6472',False,'r')
+            hint='数据不足' if '数据' in (p.error or '') else '暂无评分'
+        else:
+            pct=max(0,min(100,p.percentile))
+            c=next((color for cutoff,color in BANDS if pct<cutoff),None)
+            label(1348,y,f'{p.score:.2f}',72,239,c,True,'r')
+            label(1680,y,f'{pct:.2f}%',72,300,c,True,'r')
+            d.rounded_rectangle((1712,y-6,1951,y+5),6,fill='#E9ECF1')
+            w=max(4,round(2.4*pct))
+            if c and pct>0:
+                d.rounded_rectangle((1712,y-8,1711+w,y+7),min(8,w//2),fill=c)
+            elif not c:
+                m=Image.new('L',(w,16))
+                ImageDraw.Draw(m).rounded_rectangle((0,0,w-1,15),8,fill=255)
+                im.paste(rainbow(w,16),(1712,y-8),m)
+            d.rounded_rectangle((1830,y-16,1833,y+15),2,fill='#8A93A0')
+            hint=p.usage
+        if hint:
+            width=min(244,round(F(36).getlength(hint))+48)
+            plain=hint in ('v1.2','v1.0')
+            d.rounded_rectangle((2108-width//2,y-34,2108+width//2,y+34),15,fill='#EEF1F6' if plain else '#FDEFDF')
+            label(2108,y,hint,36,width-22,'#46576E' if plain else '#8F4308',False,'c')
+        else:
+            label(2108,y,'—',42,220,'#B8BEC7',False,'c')
+    buf=io.BytesIO()
+    im.save(buf,'PNG',compress_level=4)
+    return buf.getvalue()
 
-        left, top, right, bottom = draw.textbbox((0, 0), value, font=font, anchor=anchor)
-        mask = Image.new("L", (right - left, bottom - top))
-        ImageDraw.Draw(mask).text((-left, -top), value, font=font, fill=255, anchor=anchor)
-        draw.text(
-            (x, y), value, font=font, fill=GRADIENT_TEXT_OUTLINE,
-            anchor=anchor, stroke_width=1,
-        )
-        image.paste(_horizontal_gradient(mask.size), (x + left, y + top), mask)
-
-    def band(x, y, width, color):
-        radius = min(4, (width - 1) // 2)
-        if color is not None:
-            draw.rounded_rectangle((x, y, x + width - 1, y + 8), radius=radius, fill=color)
-            return
-
-        mask = Image.new("L", (width, 9))
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, 8), radius=radius, fill=255)
-        image.paste(_horizontal_gradient(mask.size), (x, y), mask)
-
-    draw.rectangle((24, 24, 1175, height - 25), fill="white")
-    label(LEFT, 51, "ASTRAL PARTY", 20, MUTED, bold=True)
-    label(LEFT, 101, "单局表现评分", 49, bold=True)
-    if preview:
-        draw.rounded_rectangle((1031, 80, RIGHT, 119), radius=6, fill="#F1F3F5")
-        label(1096, 100, "模拟数据", 21, MUTED, bold=True, anchor="mm")
-
-    draw.rectangle((LEFT, 143, RIGHT, 198), fill="#2D791F")
-    label(LEFT + 16, 171, "PVE · 森秋幻境", 28, "white", bold=True)
-    label(RIGHT - 16, 171, "难度  疯狂", 26, "white", bold=True, anchor="rm")
-
-    scored = sum(player.score is not None for player in report.players)
-    for x1, x2, heading, value in (
-        (LEFT, 464, "回放号", report.replay_id),
-        (476, 749, "评分人数", f"{scored} / {len(report.players)}"),
-        (761, RIGHT, "评分量表", f"36 角色 {SCALE_VERSION}"),
-    ):
-        draw.rectangle((x1, 214, x2, 308), fill="#F1F3F5")
-        draw.line((x1, 308, x2, 308), fill="#92B5C8", width=2)
-        label(x1 + 16, 237, heading, 21, MUTED, bold=True)
-        label(x1 + 16, 276, value, 31, bold=True)
-
-    draw.rectangle((LEFT, 332, LEFT + 7, 359), fill=INK)
-    label(LEFT + 20, 345, "玩家评分", 28, bold=True)
-    draw.line((LEFT, 370, RIGHT, 370), fill="#D5DADE", width=2)
-    draw.rectangle((LEFT, 377, RIGHT, FIRST_ROW - 1), fill="#E7EBEE")
-    label(LEFT + 16, 400, "玩家", 22, MUTED, bold=True)
-    label(316, 400, "角色", 22, MUTED, bold=True)
-    label(566, 400, "本局评分", 22, MUTED, bold=True, anchor="mm")
-    label(675, 400, "同条件百分位", 22, MUTED, bold=True)
-    label(1065, 400, "量表提示", 22, MUTED, bold=True, anchor="mm")
-
-    for index, player in enumerate(report.players):
-        top = FIRST_ROW + index * ROW_HEIGHT
-        center = top + ROW_HEIGHT // 2
-        background = "#F1F3F5" if index % 2 == 0 else "#FAFBFC"
-        draw.rectangle((LEFT, top, RIGHT, top + ROW_HEIGHT - 2), fill=background)
-        label(LEFT + 16, center, " ".join(player.nick.splitlines()), 27, bold=True, max_width=247)
-        label(316, center, player.hero, 24, max_width=198)
-        if player.score is None or player.percentile is None:
-            label(566, center, "—", 28, MUTED, anchor="mm")
-            label(804, center, "—", 28, MUTED, anchor="rm")
-            label(1065, center, "无法评分", 22, MUTED, anchor="mm")
-            continue
-
-        displayed_percentile = f"{player.percentile:.2f}"
-        color = _percentile_color(float(displayed_percentile))
-        label(566, center, f"{player.score:.2f}", 34, color, bold=True, anchor="mm")
-        label(804, center, f"{displayed_percentile}%", 32, color, bold=True, anchor="rm")
-        band(824, center - 4, 120, "#D8DEE3")
-        length = round(120 * player.percentile / 100)
-        if length:
-            band(824, center - 4, length, color)
-        label(
-            1065, center, player.usage or "—", 22, "#8B4A16" if player.usage else MUTED,
-            bold=bool(player.usage), anchor="mm", max_width=170,
-        )
-
-    with BytesIO() as output:
-        image.save(output, format="PNG", optimize=True)
-        return output.getvalue()

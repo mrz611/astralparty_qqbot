@@ -1,0 +1,27 @@
+{
+  "scale_id": "zhubonvhai_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 302,
+  "hero_name": "主播女孩",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 2910,
+  "reference_unique_uids": 1898,
+  "sample_confidence": "中",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "谨慎使用",
+  "usage_warning": "",
+  "formula": {
+    "p_global": 0.018517681288975848,
+    "p_mid": 0.31023710575470553,
+    "p_injury": 0.05972302328057531,
+    "p_move": 0.011662611807172601,
+    "survival_cap": 0.5998595778685707
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

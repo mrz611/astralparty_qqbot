@@ -1,0 +1,98 @@
+{
+  "hero_id": 308,
+  "hero_name": "樱羽艾玛",
+  "version": "1.2-pilot",
+  "scope": "异变图书馆 82016 难度3 3.3.0-2.0.0，角色内复盘",
+  "status": "fitted",
+  "n_pairs": 24,
+  "usable_votes": 72,
+  "features": [
+    {
+      "hero_id": 308,
+      "hero": "樱羽艾玛",
+      "key": "dmg_r",
+      "label": "个人有效伤害每回合",
+      "kind": "主功能",
+      "unit": "点/回合",
+      "formula": "players.effective_damage，含解析器追击归属修正；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.05061605725944021
+    },
+    {
+      "hero_id": 308,
+      "hero": "樱羽艾玛",
+      "key": "transfer_r",
+      "label": "转出星币每回合",
+      "kind": "额外功能",
+      "unit": "星币/回合",
+      "formula": "players.transfer_gold 本人转出总量，来源未拆，绝不加收款；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.3361646751807424
+    },
+    {
+      "hero_id": 308,
+      "hero": "樱羽艾玛",
+      "key": "move_r",
+      "label": "个人移动点每回合",
+      "kind": "额外功能",
+      "unit": "点/回合",
+      "formula": "players.move_points 个人移动点数；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.15900568387696432
+    },
+    {
+      "hero_id": 308,
+      "hero": "樱羽艾玛",
+      "key": "grant_r",
+      "label": "队友选牌确认交付每回合",
+      "kind": "机制功能",
+      "unit": "张/回合",
+      "formula": "support_events 5403/30802，同局他人目标，confirmed_action_target 或20帧内唯一选牌且有目标专属状态佐证，selected_id 在 options_json 内，按 source_frame 去重；不计后续使用；总量 ÷ replays.round_count",
+      "direction": 1,
+      "evidence": "rule_linked",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.12813906992099677
+    },
+    {
+      "hero_id": 308,
+      "hero": "樱羽艾玛",
+      "key": "deaths",
+      "label": "倒地",
+      "kind": "生存",
+      "unit": "次",
+      "formula": "players.deaths 倒地次数",
+      "direction": -1,
+      "evidence": "实测事件",
+      "scope": "仅本角色适用，其他留空；事件计数可为0，输入缺失拒算",
+      "identity": "replay_id+player_id；时间轴按局内event_id唯一，供牌按来源帧",
+      "overlap": "总量与率互斥，拆分后不用原总项；发动和授予不推算收益",
+      "weight": 0.3260745137618563
+    }
+  ],
+  "zero": [
+    "cards_r",
+    "status_r"
+  ],
+  "removed": [
+    "injured"
+  ],
+  "ridge": 0.02,
+  "variant": "去受伤",
+  "reference_sha256": "4e5b5ac7caf5f44ae9bc55fd02c76265272189db0d8ed6882ed1423074a0d5b6",
+  "coefficient_sum": 26.449878890622813,
+  "tie_intercept": 1.1369501229747259
+}

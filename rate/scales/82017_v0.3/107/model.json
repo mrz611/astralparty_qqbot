@@ -1,0 +1,27 @@
+{
+  "scale_id": "lian_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 107,
+  "hero_name": "恋",
+  "role_type": "SUP",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 9552,
+  "reference_unique_uids": 5721,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_transfer": 0.18563953001242123,
+    "p_transfer_1_7": 0.04938860623818501,
+    "p_dmg_1_6": 0.014829027846620104,
+    "p_move_1_8": 0.02832776229907445,
+    "survival_cap": 0.7218150736036991
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

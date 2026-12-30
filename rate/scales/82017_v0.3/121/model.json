@@ -1,0 +1,26 @@
+{
+  "scale_id": "lin_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 121,
+  "hero_name": "凛",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 9494,
+  "reference_unique_uids": 5831,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_global": 0.08918075175825732,
+    "p_mid": 0.35552855202175626,
+    "p_injury": 0.04892851273507004,
+    "survival_cap": 0.5063621834849164
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

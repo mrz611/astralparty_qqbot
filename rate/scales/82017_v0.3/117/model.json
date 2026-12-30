@@ -1,0 +1,26 @@
+{
+  "scale_id": "moli_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 117,
+  "hero_name": "茉莉",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 27775,
+  "reference_unique_uids": 13212,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_dmg_1_3": 0.00855090039680804,
+    "p_dmg_4_8": 0.27894536026342787,
+    "p_move_1_10": 0.23017066765392075,
+    "survival_cap": 0.48233307168584344
+  },
+  "metric_specs": {},
+  "minimum_rounds": 4,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

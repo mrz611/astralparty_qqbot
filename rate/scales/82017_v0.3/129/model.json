@@ -1,0 +1,26 @@
+{
+  "scale_id": "saikesi_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 129,
+  "hero_name": "赛克斯",
+  "role_type": "HYBRID",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 20461,
+  "reference_unique_uids": 8371,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_global": 0.011727631167160118,
+    "p_mid": 0.14818601711304985,
+    "p_transfer": 0.16140206770410304,
+    "survival_cap": 0.6786842840156869
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

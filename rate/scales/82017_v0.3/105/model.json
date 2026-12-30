@@ -1,0 +1,26 @@
+{
+  "scale_id": "paideman_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 105,
+  "hero_name": "派德曼",
+  "role_type": "C",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 1105,
+  "reference_unique_uids": 673,
+  "sample_confidence": "中",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "谨慎使用",
+  "usage_warning": "",
+  "formula": {
+    "p_dmg_1_3": 0.016136108013886683,
+    "p_dmg_4_8": 0.2540863478408702,
+    "p_move_1_8": 0.13056487152041366,
+    "survival_cap": 0.5992126726248295
+  },
+  "metric_specs": {},
+  "minimum_rounds": 4,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

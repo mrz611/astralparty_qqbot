@@ -12,15 +12,18 @@ _LOADED = False
 
 
 def _route_rate(text, qb):
-    match = re.match(r"^/评分\s+(\d{16})\s*$", text or "")
+    match = re.fullmatch(r"/评分\s*([0-9]{16})", (text or "").strip())
     if not match:
+        if re.match(r"^/评分(?:\s|[0-9]|$)", (text or "").strip()):
+            return "用法：/评分 16位回放号，支持难度3的森秋幻境和异变图书馆。"
         return None
     try:
         from rate import rate_core
 
         result = rate_core.score_replay(match.group(1))
     except Exception as exc:
-        return "评分出错：%s" % exc
+        print("[rate] 评分失败", type(exc).__name__)
+        return "本次评分失败，请稍后重试。"
     if isinstance(result, str):
         return result
 
@@ -64,4 +67,4 @@ def mount():
     qb.handle_private = _priv
     qb.handle_group = _grp
     _LOADED = True
-    print("[rate] 36角色量表插件已挂载（/评分 16位回放号）")
+    print("[rate] 双地图评分插件已挂载（/评分 16位回放号）")

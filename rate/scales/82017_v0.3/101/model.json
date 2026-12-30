@@ -1,0 +1,26 @@
+{
+  "scale_id": "palunan_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 101,
+  "hero_name": "帕露南",
+  "role_type": "SUP",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 25612,
+  "reference_unique_uids": 12372,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_transfer": 0.27766920043076937,
+    "p_transfer_1_7": 0.1018851114192103,
+    "p_dmg_1_6": 0.004502373474219083,
+    "survival_cap": 0.6159433146758013
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}

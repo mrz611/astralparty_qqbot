@@ -1,0 +1,27 @@
+{
+  "scale_id": "yuanyehanna_82017_d3_v0.2-gd",
+  "version": "v0.2-gd",
+  "hero_id": 305,
+  "hero_name": "远野汉娜",
+  "role_type": "SUP",
+  "map_id": 82017,
+  "difficulty": 3,
+  "reference_rows": 5732,
+  "reference_unique_uids": 3419,
+  "sample_confidence": "高",
+  "status": "optimized_candidate_accepted",
+  "usage_label": "",
+  "usage_warning": "",
+  "formula": {
+    "p_transfer": 0.15023442589919453,
+    "p_transfer7": 0.05355278160445981,
+    "p_move": 0.10323438345377632,
+    "p_injury": 0.2584400250135973,
+    "survival_cap": 0.43453838402897205
+  },
+  "metric_specs": {},
+  "minimum_rounds": 1,
+  "reference_file": "reference.npz",
+  "map_name": "森秋幻境",
+  "scale_name": "森秋幻境 v0.3"
+}
